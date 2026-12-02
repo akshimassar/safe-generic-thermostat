@@ -1,4 +1,4 @@
-"""Adds support for generic thermostat units."""
+"""Adds support for safe generic thermostat units."""
 
 import asyncio
 from collections.abc import Mapping
@@ -86,7 +86,7 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
-DEFAULT_NAME = "Generic Thermostat"
+DEFAULT_NAME = "Safe Generic Thermostat"
 
 CONF_INITIAL_HVAC_MODE = "initial_hvac_mode"
 CONF_PRECISION = "precision"
@@ -152,7 +152,7 @@ async def async_setup_platform(
     async_add_entities: AddEntitiesCallback,
     discovery_info: DiscoveryInfoType | None = None,
 ) -> None:
-    """Set up the generic thermostat platform."""
+    """Set up the safe generic thermostat platform."""
 
     await async_setup_reload_service(hass, DOMAIN, PLATFORMS)
     await _async_setup_config(
@@ -166,7 +166,7 @@ async def _async_setup_config(
     unique_id: str | None,
     async_add_entities: AddEntitiesCallback | AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up the generic thermostat platform."""
+    """Set up the safe generic thermostat platform."""
 
     name: str = config[CONF_NAME]
     heater_entity_id: str = config[CONF_HEATER]
@@ -191,7 +191,7 @@ async def _async_setup_config(
 
     async_add_entities(
         [
-            GenericThermostat(
+            SafeGenericThermostat(
                 hass,
                 name=name,
                 heater_entity_id=heater_entity_id,
@@ -217,8 +217,8 @@ async def _async_setup_config(
     )
 
 
-class GenericThermostat(ClimateEntity, RestoreEntity):
-    """Representation of a Generic Thermostat device."""
+class SafeGenericThermostat(ClimateEntity, RestoreEntity):
+    """Representation of a Safe Generic Thermostat device."""
 
     _attr_should_poll = False
 
@@ -550,7 +550,7 @@ class GenericThermostat(ClimateEntity, RestoreEntity):
                 _LOGGER.debug(
                     (
                         "Obtained current and target temperature. "
-                        "Generic thermostat active. %s, %s"
+                        "Safe generic thermostat active. %s, %s"
                     ),
                     self._cur_temp,
                     self._target_temp,

@@ -1,0 +1,11 @@
+{
+  "domain": "safe_generic_thermostat",
+  "name": "Safe Generic Thermostat",
+  "codeowners": ["@akshimassar"],
+  "config_flow": true,
+  "dependencies": ["sensor", "switch"],
+  "documentation": "https://github.com/akshimassar/safe-generic-thermostat",
+  "integration_type": "helper",
+  "iot_class": "local_polling",
+  "version": "1.0.0"
+}

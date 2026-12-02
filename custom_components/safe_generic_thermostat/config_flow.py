@@ -1,4 +1,4 @@
-"""Config flow for Generic hygrostat."""
+"""Config flow for Safe Generic Thermostat."""
 
 from collections.abc import Mapping
 from datetime import timedelta

@@ -1,4 +1,4 @@
-"""The generic_thermostat component."""
+"""The safe_generic_thermostat component."""
 
 import logging
 
@@ -73,7 +73,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
     """Migrate old entry."""
     _LOGGER.debug(
-        "Migrating from version %s.%s", config_entry.version, config_entry.minor_version
+        "Migrating from version %s.%s",
+        config_entry.version,
+        config_entry.minor_version,
     )
 
     if config_entry.version > 1:
@@ -82,7 +84,7 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
     if config_entry.version == 1:
         options = {**config_entry.options}
         if config_entry.minor_version < 2:
-            # Remove the generic_thermostat config entry from the source device
+            # Remove the config entry from the source device
             if source_device_id := async_entity_id_to_device_id(
                 hass, options[CONF_HEATER]
             ):

@@ -42,39 +42,39 @@
           "target_sensor": "Temperature sensor that reflects the current temperature."
         },
         "description": "Create a climate entity that controls the temperature via a switch and sensor.",
-        "title": "Create generic thermostat"
+        "title": "Create safe generic thermostat"
       }
     }
   },
   "options": {
     "error": {
-      "min_max_runtime": "[%key:component::generic_thermostat::config::error::min_max_runtime%]"
+      "min_max_runtime": "[%key:component::safe_generic_thermostat::config::error::min_max_runtime%]"
     },
     "step": {
       "init": {
         "data": {
-          "ac_mode": "[%key:component::generic_thermostat::config::step::user::data::ac_mode%]",
-          "cold_tolerance": "[%key:component::generic_thermostat::config::step::user::data::cold_tolerance%]",
-          "cycle_cooldown": "[%key:component::generic_thermostat::config::step::user::data::cycle_cooldown%]",
-          "heater": "[%key:component::generic_thermostat::config::step::user::data::heater%]",
-          "hot_tolerance": "[%key:component::generic_thermostat::config::step::user::data::hot_tolerance%]",
-          "keep_alive": "[%key:component::generic_thermostat::config::step::user::data::keep_alive%]",
-          "max_cycle_duration": "[%key:component::generic_thermostat::config::step::user::data::max_cycle_duration%]",
-          "max_temp": "[%key:component::generic_thermostat::config::step::user::data::max_temp%]",
-          "min_cycle_duration": "[%key:component::generic_thermostat::config::step::user::data::min_cycle_duration%]",
-          "min_temp": "[%key:component::generic_thermostat::config::step::user::data::min_temp%]",
-          "target_sensor": "[%key:component::generic_thermostat::config::step::user::data::target_sensor%]"
+          "ac_mode": "[%key:component::safe_generic_thermostat::config::step::user::data::ac_mode%]",
+          "cold_tolerance": "[%key:component::safe_generic_thermostat::config::step::user::data::cold_tolerance%]",
+          "cycle_cooldown": "[%key:component::safe_generic_thermostat::config::step::user::data::cycle_cooldown%]",
+          "heater": "[%key:component::safe_generic_thermostat::config::step::user::data::heater%]",
+          "hot_tolerance": "[%key:component::safe_generic_thermostat::config::step::user::data::hot_tolerance%]",
+          "keep_alive": "[%key:component::safe_generic_thermostat::config::step::user::data::keep_alive%]",
+          "max_cycle_duration": "[%key:component::safe_generic_thermostat::config::step::user::data::max_cycle_duration%]",
+          "max_temp": "[%key:component::safe_generic_thermostat::config::step::user::data::max_temp%]",
+          "min_cycle_duration": "[%key:component::safe_generic_thermostat::config::step::user::data::min_cycle_duration%]",
+          "min_temp": "[%key:component::safe_generic_thermostat::config::step::user::data::min_temp%]",
+          "target_sensor": "[%key:component::safe_generic_thermostat::config::step::user::data::target_sensor%]"
         },
         "data_description": {
-          "ac_mode": "[%key:component::generic_thermostat::config::step::user::data_description::ac_mode%]",
-          "cold_tolerance": "[%key:component::generic_thermostat::config::step::user::data_description::cold_tolerance%]",
-          "cycle_cooldown": "[%key:component::generic_thermostat::config::step::user::data_description::cycle_cooldown%]",
-          "heater": "[%key:component::generic_thermostat::config::step::user::data_description::heater%]",
-          "hot_tolerance": "[%key:component::generic_thermostat::config::step::user::data_description::hot_tolerance%]",
-          "keep_alive": "[%key:component::generic_thermostat::config::step::user::data_description::keep_alive%]",
-          "max_cycle_duration": "[%key:component::generic_thermostat::config::step::user::data_description::max_cycle_duration%]",
-          "min_cycle_duration": "[%key:component::generic_thermostat::config::step::user::data_description::min_cycle_duration%]",
-          "target_sensor": "[%key:component::generic_thermostat::config::step::user::data_description::target_sensor%]"
+          "ac_mode": "[%key:component::safe_generic_thermostat::config::step::user::data_description::ac_mode%]",
+          "cold_tolerance": "[%key:component::safe_generic_thermostat::config::step::user::data_description::cold_tolerance%]",
+          "cycle_cooldown": "[%key:component::safe_generic_thermostat::config::step::user::data_description::cycle_cooldown%]",
+          "heater": "[%key:component::safe_generic_thermostat::config::step::user::data_description::heater%]",
+          "hot_tolerance": "[%key:component::safe_generic_thermostat::config::step::user::data_description::hot_tolerance%]",
+          "keep_alive": "[%key:component::safe_generic_thermostat::config::step::user::data_description::keep_alive%]",
+          "max_cycle_duration": "[%key:component::safe_generic_thermostat::config::step::user::data_description::max_cycle_duration%]",
+          "min_cycle_duration": "[%key:component::safe_generic_thermostat::config::step::user::data_description::min_cycle_duration%]",
+          "target_sensor": "[%key:component::safe_generic_thermostat::config::step::user::data_description::target_sensor%]"
         }
       },
       "presets": {
@@ -86,15 +86,15 @@
           "home_temp": "[%key:common::state::home%]",
           "sleep_temp": "[%key:component::climate::entity_component::_::state_attributes::preset_mode::state::sleep%]"
         },
-        "title": "[%key:component::generic_thermostat::config::step::presets::title%]"
+        "title": "[%key:component::safe_generic_thermostat::config::step::presets::title%]"
       }
     }
   },
   "services": {
     "reload": {
-      "description": "Reloads generic thermostats from the YAML-configuration.",
-      "name": "Reload generic thermostats"
+      "description": "Reloads safe generic thermostats from the YAML-configuration.",
+      "name": "Reload safe generic thermostats"
     }
   },
-  "title": "Generic thermostat"
+  "title": "Safe Generic Thermostat"
 }
