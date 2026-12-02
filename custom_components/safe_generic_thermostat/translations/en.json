@@ -28,6 +28,7 @@
                     "min_cycle_duration": "Minimum run time",
                     "min_temp": "Minimum target temperature",
                     "name": "Name",
+                    "sensor_error_action": "Sensor error action",
                     "target_sensor": "Temperature sensor"
                 },
                 "data_description": {
@@ -39,6 +40,7 @@
                     "keep_alive": "Trigger the heater periodically to keep devices from losing state.",
                     "max_cycle_duration": "Once switched on, the maximum amount of time that can elapse before it will be switched off.",
                     "min_cycle_duration": "Once switched on, the minimum amount of time that must elapse before it may be switched off.",
+                    "sensor_error_action": "Action to apply when the temperature sensor is unavailable or has an invalid value.",
                     "target_sensor": "Temperature sensor that reflects the current temperature."
                 },
                 "description": "Create a climate entity that controls the temperature via a switch and sensor.",
@@ -63,6 +65,7 @@
                     "max_temp": "Maximum target temperature",
                     "min_cycle_duration": "Minimum run time",
                     "min_temp": "Minimum target temperature",
+                    "sensor_error_action": "Sensor error action",
                     "target_sensor": "Temperature sensor"
                 },
                 "data_description": {
@@ -74,6 +77,7 @@
                     "keep_alive": "Trigger the heater periodically to keep devices from losing state.",
                     "max_cycle_duration": "Once switched on, the maximum amount of time that can elapse before it will be switched off.",
                     "min_cycle_duration": "Once switched on, the minimum amount of time that must elapse before it may be switched off.",
+                    "sensor_error_action": "Action to apply when the temperature sensor is unavailable or has an invalid value.",
                     "target_sensor": "Temperature sensor that reflects the current temperature."
                 }
             },
@@ -87,6 +91,15 @@
                     "sleep_temp": "Sleep"
                 },
                 "title": "Temperature presets"
+            }
+        }
+    },
+    "selector": {
+        "sensor_error_action": {
+            "options": {
+                "force_off": "Force output off",
+                "force_on": "Force output on",
+                "keep": "Keep current behavior"
             }
         }
     },
