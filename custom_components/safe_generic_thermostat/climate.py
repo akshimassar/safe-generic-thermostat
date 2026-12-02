@@ -551,11 +551,12 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
         try:
             cur_temp = float(state.state)
             if not math.isfinite(cur_temp):
-                self._cur_temp = None
                 raise ValueError(f"Sensor has illegal state {state.state}")  # noqa: TRY301
-            self._cur_temp = cur_temp
         except ValueError as ex:
+            self._cur_temp = None
             _LOGGER.error("Unable to update from sensor: %s", ex)
+            return
+        self._cur_temp = cur_temp
 
     async def _async_control_heating(
         self, _time: datetime | None = None, force: bool = False
