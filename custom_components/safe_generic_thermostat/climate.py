@@ -86,6 +86,7 @@ from .const import (
     PLATFORMS,
     SENSOR_ERROR_ACTION_FORCE_OFF,
     SENSOR_ERROR_ACTION_FORCE_ON,
+    SENSOR_ERROR_ACTION_KEEP,
     SENSOR_ERROR_ACTIONS,
 )
 
@@ -97,6 +98,8 @@ CONF_INITIAL_HVAC_MODE = "initial_hvac_mode"
 CONF_PRECISION = "precision"
 CONF_TARGET_TEMP = "target_temp"
 CONF_TEMP_STEP = "target_temp_step"
+
+SENSOR_ERROR_STARTUP_GRACE = timedelta(seconds=60)
 
 
 PRESETS_SCHEMA: VolDictType = {
@@ -279,6 +282,7 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
         self._hot_tolerance = hot_tolerance
         self._keep_alive = keep_alive
         self._sensor_error_action = sensor_error_action
+        self._sensor_error_grace = True
         self._hvac_mode = initial_hvac_mode
         self._saved_target_temp = target_temp or next(iter(presets.values()), None)
         self._temp_precision = precision
@@ -351,11 +355,15 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
                 self.hass.async_create_task(
                     self._check_switch_initial_state(), eager_start=True
                 )
-
-        if self.hass.state is CoreState.running:
-            _async_startup()
-        else:
-            self.hass.bus.async_listen_once(EVENT_HOMEASSISTANT_START, _async_startup)
+            # Sensors may still be loading, so hold off the sensor error action
+            # for a while, then run a control pass
+            self.async_on_remove(
+                async_call_later(
+                    self.hass,
+                    SENSOR_ERROR_STARTUP_GRACE,
+                    self._async_end_sensor_error_grace,
+                )
+            )
 
         # Check If we have an old state
         if (old_state := await self.async_get_last_state()) is not None:
@@ -395,6 +403,12 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
         # Set default state to off
         if not self._hvac_mode:
             self._hvac_mode = HVACMode.OFF
+
+        # Start after restoring, so the target temperature and mode are known
+        if self.hass.state is CoreState.running:
+            _async_startup()
+        else:
+            self.hass.bus.async_listen_once(EVENT_HOMEASSISTANT_START, _async_startup)
 
     @property
     def precision(self) -> float:
@@ -578,6 +592,19 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
                     self._cur_temp,
                     self._target_temp,
                 )
+            elif (
+                not self._active
+                and self._target_temp is not None
+                and self._cur_temp is None
+                and self._sensor_error_action != SENSOR_ERROR_ACTION_KEEP
+                and not self._sensor_error_grace
+            ):
+                self._active = True
+                _LOGGER.debug(
+                    "No valid sensor temperature, safe generic thermostat active"
+                    " to apply sensor error action %s",
+                    self._sensor_error_action,
+                )
 
             if not self._active or self._hvac_mode == HVACMode.OFF:
                 return
@@ -651,6 +678,9 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
 
     def _sensor_error_tolerances(self) -> tuple[bool, bool]:
         """Compute control tolerances when sensor temperature is unavailable."""
+        if self._sensor_error_grace:
+            return False, False
+
         if self._sensor_error_action == SENSOR_ERROR_ACTION_FORCE_OFF:
             return (False, True) if not self.ac_mode else (True, False)
 
@@ -752,6 +782,12 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
         """Reset check timer and control heating."""
         self._check_callback = None
         await self._async_control_heating()
+
+    async def _async_end_sensor_error_grace(self, _: datetime | None = None) -> None:
+        """End the startup grace period and apply the sensor error action."""
+        self._sensor_error_grace = False
+        await self._async_control_heating()
+        self.async_write_ha_state()
 
     @callback
     def _cancel_check_timer(self) -> None:
