@@ -33,6 +33,7 @@ from homeassistant.const import (
     PRECISION_WHOLE,
     SERVICE_TURN_OFF,
     SERVICE_TURN_ON,
+    STATE_OFF,
     STATE_ON,
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
@@ -460,6 +461,7 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
         return {
             "sensor_error": self._cur_temp is None,
             "sensor_error_action": self._sensor_error_action,
+            "heater_error": self._heater_error,
         }
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
@@ -536,6 +538,8 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
         new_state = event.data["new_state"]
         old_state = event.data["old_state"]
         if new_state is None:
+            # Switch removed, update heater_error
+            self.async_write_ha_state()
             return
         if old_state is None:
             self.hass.async_create_task(
@@ -696,6 +700,12 @@ class SafeGenericThermostat(ClimateEntity, RestoreEntity):
             return None
 
         return self.hass.states.is_state(self.heater_entity_id, STATE_ON)
+
+    @property
+    def _heater_error(self) -> bool:
+        """If the toggleable device is missing or neither on nor off."""
+        state = self.hass.states.get(self.heater_entity_id)
+        return state is None or state.state not in (STATE_ON, STATE_OFF)
 
     def _get_current_context(self) -> Context | None:
         """Return the current context if it is still recent, or None."""

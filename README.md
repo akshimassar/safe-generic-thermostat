@@ -30,6 +30,11 @@ problem for a switch-and-sensor thermostat, so I keep the change here as a separ
   The action also applies when the sensor is already broken at startup, after a 60-second grace
   period so sensors that are still loading aren't treated as errors. It follows the existing
   minimum run time, cooldown, maximum run time and keep-alive settings.
+- **Heater errors are visible.** The attribute `heater_error` is `true` while the heater or
+  cooler switch is missing or neither on nor off (unavailable or unknown). The thermostat still
+  treats such a switch as off. A switch group stays available while any member is, so to see a
+  single dead member, turn on the group's "All entities" option: the group is then unknown while
+  any member is unavailable.
 - **Fix:** the recheck after the minimum run time or cooldown now happens when that time is up,
   instead of later (the core component adds the elapsed time instead of subtracting it).
 
