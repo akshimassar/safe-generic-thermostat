@@ -37,8 +37,12 @@ Everything else works as in the core component, which this fork is based on as o
 
 ## Installation
 
-Copy `custom_components/safe_generic_thermostat` into the `custom_components` folder of your
-Home Assistant configuration and restart Home Assistant.
+With [HACS](https://hacs.xyz/): add `https://github.com/akshimassar/safe-generic-thermostat` as a
+custom repository of type Integration, install Safe Generic Thermostat and restart Home
+Assistant.
+
+Manually: copy `custom_components/safe_generic_thermostat` into the `custom_components` folder
+of your Home Assistant configuration and restart Home Assistant.
 
 ## Configuration
 
