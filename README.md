@@ -61,6 +61,17 @@ climate:
     sensor_error_action: force_on
 ```
 
+## Development
+
+The tests use
+[pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component):
+
+```sh
+python -m venv .venv
+.venv/bin/pip install -r requirements_test.txt
+.venv/bin/pytest -q
+```
+
 ## License
 
 Apache License 2.0, as Home Assistant core; see [LICENSE](LICENSE). This is a modified copy of
